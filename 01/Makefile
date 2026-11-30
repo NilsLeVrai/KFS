@@ -22,8 +22,9 @@ endif
 
 # Flags
 NASMFLAGS	:= -f elf32
-CFLAGS		:= -m32 -std=gnu99 -ffreestanding -MMD -MP
-LDFLAGS		:= -T linker.ld -m32 -ffreestanding -nostdlib
+CFLAGS          := -m32 -std=gnu99 -ffreestanding -fno-builtin -fno-stack-protector \
+                   -nostdlib -nodefaultlibs -MMD -MP
+LDFLAGS         := -T linker.ld -m32 -ffreestanding -nostdlib -nodefaultlibs
 
 # Find all sources recursively
 ASM_SRCS	:= $(shell find $(SRC_DIR) -type f -name '*.asm')
@@ -48,7 +49,7 @@ all: $(ISO)
 # --------------------------------------------------
 
 $(NAME): $(OBJS)
-	$(CC) $(LDFLAGS) -o $@ $^ -lgcc
+	$(CC) $(LDFLAGS) -o $@ $^
 
 # --------------------------------------------------
 # ASM compilation
