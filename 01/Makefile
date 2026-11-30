@@ -15,7 +15,7 @@ CC		:= i686-elf-gcc
 GRUB		:= i686-elf-grub-mkrescue
 KVM		:= qemu-system-i386 -cdrom
 else
-CC		:= ./utils/i386-elf-7.5.0-Linux-x86_64/bin/i386-elf-gcc
+CC		:= gcc
 GRUB		:= grub-mkrescue
 KVM		:= kvm
 endif
@@ -23,8 +23,9 @@ endif
 # Flags
 NASMFLAGS	:= -f elf32
 CFLAGS          := -m32 -std=gnu99 -ffreestanding -fno-builtin -fno-stack-protector \
-                   -nostdlib -nodefaultlibs -MMD -MP
-LDFLAGS         := -T linker.ld -m32 -ffreestanding -nostdlib -nodefaultlibs
+                   -fno-pie -nostdlib -nodefaultlibs -MMD -MP
+LDFLAGS         := -T linker.ld -m32 -ffreestanding -no-pie -nostdlib -nodefaultlibs \
+                   -Wl,--build-id=none
 
 # Find all sources recursively
 ASM_SRCS	:= $(shell find $(SRC_DIR) -type f -name '*.asm')
