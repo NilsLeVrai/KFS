@@ -8,9 +8,6 @@
 
 #define	TERMINAL_NB 3
 
-extern tty_t	terms[TERMINAL_NB];
-static uint8_t	current_term_id = 0;
-
 void	tty_init();
 tty_t*	tty_current();
 void	tty_switch(uint32_t idx);
