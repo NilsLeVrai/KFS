@@ -11,6 +11,8 @@
 tty_t			terms[TERMINAL_NB];
 static uint8_t	current_term_id = 0;
 
+tty_t	terms[TERMINAL_NB];
+
 void	tty_init() {
 	static const uint8_t fg[TERMINAL_NB] = {1, 6, 4};
 	static const uint8_t bg[TERMINAL_NB] = {0, 5, 3};
