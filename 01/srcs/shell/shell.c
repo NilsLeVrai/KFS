@@ -19,7 +19,7 @@ typedef struct builtins_s {
 
 static builtins_t builtins[BUILTINS_NB];
 
-#define PROMPT "neumanOs >> "
+#define PROMPT "neumanOs42 >> "
 
 void	shell_init() {
 	kstrcpy(builtins[0].str, "42");
@@ -42,7 +42,6 @@ void	shell_start() {
 
 	for (uint32_t i = 0; i < TERMINAL_NB; i++)
 		tty_write(tty_get(i), PROMPT, 0, 0, 0);
-
 	for (;;) {
 		kreadline(b, sizeof(b));
 		tty_t *t = tty_current();

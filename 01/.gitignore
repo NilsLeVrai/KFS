@@ -5,7 +5,6 @@ objs/
 *.a
 *.elf
 *.bin
-*.iso
 myos
 isodir/boot/myos
 

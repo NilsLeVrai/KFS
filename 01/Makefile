@@ -41,7 +41,7 @@ OBJS		:= $(ASM_OBJS) $(C_OBJS)
 GRUB_MIN	:= --compress=xz --locales= --themes= --fonts= \
 		   --install-modules="multiboot normal"
 
-.PHONY: all clean fclean re run iso compress comprun
+.PHONY: all clean fclean re run iso
 
 all: $(ISO)
 
@@ -77,7 +77,7 @@ iso: $(ISO)
 $(ISO): $(NAME)
 	@mkdir -p $(ISO_DIR)/boot
 	cp $(NAME) $(ISO_DIR)/boot/$(NAME)
-	$(GRUB) -o $(ISO) $(ISO_DIR)
+	$(GRUB) $(GRUB_MIN) -o $(ISO) $(ISO_DIR)
 
 # --------------------------------------------------
 # Run
@@ -99,13 +99,5 @@ fclean: clean
 	rm -f $(ISO_DIR)/boot/$(NAME)
 
 re: fclean all
-
-compress: $(NAME)
-	@mkdir -p $(ISO_DIR)/boot
-	cp $(NAME) $(ISO_DIR)/boot/$(NAME)
-	$(GRUB) $(GRUB_MIN) -o $(ISO) $(ISO_DIR)
-
-comprun: compress
-	$(KVM) $(ISO)
 
 -include $(C_OBJS:.o=.d)
