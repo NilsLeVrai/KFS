@@ -86,7 +86,7 @@ static void printk_month(tty_t *t, time_t *time) {
 	i = 1;
 	int8_t ogBg = t->bg_color_default;
 	int8_t ogFg = t->fg_color_default;
-	while (i <= 30) {
+	while (i <= 31) {
 		printk(t, i < 10 ? "  " : " ");
 		if (i == day_int) {
 			t->bg_color_default = 1;
