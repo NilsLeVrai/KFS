@@ -2,7 +2,7 @@
  * kernel/gdt.c
  * Construit la GDT à GDT_BASE_ADDR :
  * null, code/data/stack noyau (ring 0), code/data/stack user (ring 3).
- * Charge GDTR et recharge les segments (CS=0x08, data=0x10).
+ * Charge GDTR et recharge les segments (CS=0x08, data=0x10, pile=0x18).
  */
 
 #include "./gdt.h"
@@ -38,6 +38,9 @@ void gdt_flush() {
         "mov %%ax, %%es\n\t"
         "mov %%ax, %%fs\n\t"
         "mov %%ax, %%gs\n\t"
+
+        // Segment de pile (0x18 est l'index 3 du Kernel : 3 * 8 = 24 = 0x18)
+        "mov $0x18, %%ax\n\t"
         "mov %%ax, %%ss\n\t"
 
         // Far Jump pour recharger CS (0x08 est l'index 1 du Kernel : 1 * 8 = 8 = 0x08)

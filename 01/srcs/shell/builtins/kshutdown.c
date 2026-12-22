@@ -1,5 +1,5 @@
 #include "builtins.h"
 
 void	kshutdown() {
-	port_byte_out(0x604, 0x2000);
+	port_word_out(0x604, 0x2000); // ACPI PM1a (QEMU) : SLP_EN
 }

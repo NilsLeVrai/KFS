@@ -1,5 +1,5 @@
 ; kernel/gdt.asm
-; activate_segments : recharge DS..SS (0x10) et CS (far jump 0x08).
+; activate_segments : recharge DS..GS (0x10), SS (0x18) et CS (far jump 0x08).
 ; switch_to_user_mode (commenté) : passage en ring 3 via iret.
 
 global activate_segments
@@ -10,6 +10,9 @@ activate_segments:
     mov es, ax
     mov fs, ax
     mov gs, ax
+
+    ; Chargement du segment de pile Kernel (Index 3 = 0x18)
+    mov ax, 0x18
     mov ss, ax
 
     ; Far Jump pour charger CS avec le segment de Code Kernel (Index 1 = 0x08)

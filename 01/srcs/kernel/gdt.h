@@ -7,7 +7,7 @@
 #include "../utils/stdint.h"
 
 #define GDT_BASE_ADDR 0x00000800
-#define MEMORY_LIMIT_10MB 0x00A00
+#define MEMORY_LIMIT_10MB 0x009FF // en pages de 4 Ko, derniere page incluse
 
 extern void activate_segments();
 extern void	switch_to_user_mode();

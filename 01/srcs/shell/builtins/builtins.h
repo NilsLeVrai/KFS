@@ -22,5 +22,8 @@ typedef struct time_s {
 	unsigned char	minutes;
 	unsigned char	hours;
 	unsigned char	day;
+	unsigned char	month_nb;	// 1 = Janvier
+	unsigned char	weekday_nb;	// 0 = Dimanche
+	unsigned char	utc_offset;
 
 }	time_t;
