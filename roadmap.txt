@@ -1,0 +1,1 @@
+allocateur physique → paging + higher half → kmalloc → IDT/IRQ/timer → GDT user + TSS → syscalls → passage en ring 3 → processus et ordonnanceur → fork/exec/wait.
